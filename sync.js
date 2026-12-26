@@ -1,16 +1,16 @@
 // AIN Week 클라우드 v1: 구글 로그인 + 실시간 동기화 (Firebase Auth + Firestore) — AIN Done과 같은 방식
-//  - Firebase 프로젝트는 AIN Voca와 같은 것(ain-word)을 같이 씀. 기록은 따로: week/{uid} + week/{uid}/weeks/{몇 번째 주}
+//  - 클라우드 위치(프로젝트 ain-week): week/{uid} 문서(설정, 할 일 목록) + week/{uid}/weeks/{몇 번째 주}
 //  - 한 주씩 따로 저장. 인터넷이 끊겨도 Firestore가 기기에 저장해 뒀다가 연결되면 올림
 //  - 누가 쓸 수 있는지는 Firebase 관리 화면의 Firestore "규칙"에서 정함
 
 // Firebase 관리 화면 → 프로젝트 설정 → 내 앱(웹)에서 복사해 넣는 값
 const FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyB__KSCE69_SJVvMuQJyw2Tq29xVXKP_XA',
-  authDomain: 'ain-word.firebaseapp.com',
-  projectId: 'ain-word',
-  storageBucket: 'ain-word.firebasestorage.app',
-  messagingSenderId: '188536319141',
-  appId: '1:188536319141:web:46ec7cae27d036a618f14c'
+  apiKey: 'AIzaSyDl-Wn0w2YDykPofz-UJJQA5xoQqmbrDmc',
+  authDomain: 'ain-week.firebaseapp.com',
+  projectId: 'ain-week',
+  storageBucket: 'ain-week.firebasestorage.app',
+  messagingSenderId: '390853255990',
+  appId: '1:390853255990:web:50a988d4e52d079f570997'
 };
 
 const UID_KEY = 'ainWeek.uid';          // 이 기기에 마지막으로 로그인한 사람
