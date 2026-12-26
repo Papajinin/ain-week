@@ -1,0 +1,405 @@
+/* AIN Week 스타일 v1 — 색·크기는 ../ain-todo/plan/design-guide.md(공통 디자인 가이드)를 따른다. 기본 틀은 AIN Line과 같음 */
+
+:root {
+  --bg: #F2F2F7;
+  --card: #FFFFFF;
+  --fill: #E5E5EA;
+  --fg: #000000;
+  --sub: #6E6E73;
+  --line: #C6C6C8;
+  --seg-active: #FFFFFF;
+  --splash-bg: #FFFFFF;
+  --primary: #0071E3;
+  --on-primary: #FFFFFF;
+  --primary-text: #0066CC;
+
+  --c-blue: #007AFF;
+  --c-green: #28A745;
+  --c-orange: #E06A00;
+  --c-red: #D70015;
+  --c-purple: #8944AB;
+  --c-pink: #E85D9E;
+  --c-teal: #0097A7;
+  --c-brown: #E5B800; /* brown 이름표 = 노랑 (예전 기록과 호환). 라이트 초록·노랑은 사용자가 밝게 고른 색 (가이드 예외) */
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1); /* 움직임: 처음엔 빠르게, 끝에서 천천히 멈춤 (네 앱 공통) */
+  --t: .35s; /* 이 앱의 모든 움직임 속도 (빨리 적고 닫는 앱이라 Todo·Cost·Days와 같게) */
+  --t-press: .1s; /* 누르는 순간만 바로 반응 */
+  color-scheme: light;
+}
+
+/* 다크: 화면 모드가 '자동'이고 아이폰이 다크일 때, 또는 '다크'를 골랐을 때 (두 블록 값은 같게 유지) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --card: #1C1C1E;
+    --fill: #2C2C2E;
+    --fg: #FFFFFF;
+    --sub: #98989D;
+    --line: #38383A;
+    --seg-active: #636366;
+    --splash-bg: #000000;
+    --primary-text: #409CFF;
+
+    --c-blue: #0A84FF;
+    --c-green: #30D158;
+    --c-orange: #FF9F0A;
+    --c-red: #FF453A;
+    --c-purple: #BF5AF2;
+    --c-pink: #FF9CC4;
+    --c-teal: #40C8E0;
+    --c-brown: #FFD60A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --card: #1C1C1E;
+  --fill: #2C2C2E;
+  --fg: #FFFFFF;
+  --sub: #98989D;
+  --line: #38383A;
+  --seg-active: #636366;
+  --splash-bg: #000000;
+  --primary-text: #409CFF;
+
+  --c-blue: #0A84FF;
+  --c-green: #30D158;
+  --c-orange: #FF9F0A;
+  --c-red: #FF453A;
+  --c-purple: #BF5AF2;
+  --c-pink: #FF9CC4;
+  --c-teal: #40C8E0;
+  --c-brown: #FFD60A;
+  color-scheme: dark;
+}
+
+/* 테마 색 (설정에서 고름, 계정마다 기억): 블루(기본) · 그린(팬톤 7481 C) · 레드 · 옐로
+   - 버튼·선택한 날짜는 --primary, 흰 바탕 위 작은 글씨·아이콘은 --primary-text
+   - 그린 버튼의 흰 글씨는 대비 2.66으로 기준(4.5)보다 낮음: 사용자가 고른 색이라 예외 (디자인 가이드 참고)
+   - 옐로 버튼의 흰 글씨도 대비 1.51로 낮음: 네 테마 버튼을 같게 하려고 사용자가 고른 예외. 라이트의 작은 글씨·아이콘은 조금 진한 노랑(대비 1.84, 진한 황토색은 다크골드처럼 보여서 사용자가 고름) */
+:root[data-accent="green"] { --primary: #00B74F; --primary-text: #007B33; }
+:root[data-accent="red"] { --primary: #D31E3D; --primary-text: #D31E3D; }
+:root[data-accent="yellow"] { --primary: #FFCC00; --primary-text: #EBB800; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-accent="green"] { --primary-text: #00B74F; }
+  :root:not([data-theme="light"])[data-accent="red"] { --primary-text: #FF4048; }
+  :root:not([data-theme="light"])[data-accent="yellow"] { --primary-text: #FFCC00; }
+}
+:root[data-theme="dark"][data-accent="green"] { --primary-text: #00B74F; }
+:root[data-theme="dark"][data-accent="red"] { --primary-text: #FF4048; }
+:root[data-theme="dark"][data-accent="yellow"] { --primary-text: #FFCC00; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 2px; border-radius: 8px; }
+button:disabled { cursor: default; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  overflow-x: clip; /* 날짜를 옆으로 밀어낼 때 화면이 옆으로 밀리지 않게 */
+}
+
+/* ---------- 헤더 ---------- */
+/* 맨 위에 고정: 상태 표시줄 아래까지 바탕색으로 덮어서, 홈 화면 앱에서 아이폰이 뿌연 효과를 깔지 않게 (AIN Todo에서 확인한 방법) */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 6px 4px 16px;
+  background: var(--bg);
+}
+.wordmark { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: var(--sub); }
+.wordmark b { font-weight: 800; color: var(--fg); }
+.top-right { margin-left: auto; display: flex; align-items: center; min-height: 44px; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--primary-text); }
+.icon-circle { position: relative; width: 32px; height: 32px; border-radius: 16px; background: var(--fill); display: grid; place-items: center; }
+.icon-circle svg { width: 17px; height: 17px; }
+/* 돌아보기·찾기·읽기: 왼쪽 뒤로, 가운데 제목, 오른쪽 버튼 */
+.top.sub { display: grid; grid-template-columns: 1fr auto 1fr; padding-left: 6px; }
+.top.sub h1 { margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; max-width: 220px; }
+.top.sub h1 span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-btn { justify-self: end; height: 44px; padding: 0 10px; font-size: 15px; color: var(--primary-text); }
+
+.icon-btn.end { justify-self: end; }
+.icon-btn:disabled { opacity: .3; }
+
+/* ---------- 오늘 ---------- */
+.card { background: var(--card); margin: 0 16px; border-radius: 14px; overflow: hidden; }
+.weeks { display: grid; grid-template-columns: repeat(8, 1fr); padding: 6px 8px 0; }
+.weeks button { min-height: 44px; display: grid; place-items: center; }
+.weeks i { font-style: normal; width: 30px; height: 30px; border-radius: 15px; display: grid; place-items: center; font-size: 14px; color: var(--sub); border: 1.5px solid var(--line); font-variant-numeric: tabular-nums; }
+.weeks .made i { color: var(--primary-text); border-color: var(--primary-text); font-weight: 600; }
+.weeks .now i { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+.cap { margin: 0; text-align: center; font-size: 13px; color: var(--sub); padding: 2px 12px 12px; }
+.head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 8px; }
+.head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.head span { font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
+.head.day { padding: 8px 6px 0 20px; }
+.head.day h2 { flex: 1; }
+.head.day h2 em { font-style: normal; color: var(--primary-text); margin-left: 6px; font-size: 14px; font-weight: 600; }
+.nav-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--sub); }
+.nav-btn:disabled { opacity: .3; }
+.nav-btn svg { width: 18px; height: 18px; stroke-width: 2.4; }
+.line { display: flex; align-items: center; min-height: 48px; padding-left: 16px; border-top: 0.5px solid var(--line); }
+.line:first-child, .meal + .line { border-top: 0; }
+.slot { flex: none; width: 52px; font-size: 13px; color: var(--sub); }
+.slot.wide { width: 72px; }
+.nm { flex: 1; min-width: 0; min-height: 48px; padding: 6px 0; display: flex; align-items: center; gap: 10px; text-align: left; overflow-wrap: anywhere; }
+.nm.rest, .done .nm { color: var(--sub); }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--c); }
+.meal { background: var(--bg); text-align: center; font-size: 13px; color: var(--sub); padding: 5px; }
+.check-btn { flex: none; width: 48px; height: 48px; display: grid; place-items: center; }
+button.check-btn:disabled { opacity: .35; }
+.check { width: 22px; height: 22px; border-radius: 11px; border: 2px solid var(--line); display: grid; place-items: center; }
+.check svg { width: 13px; height: 13px; stroke-width: 3.2; color: var(--on-primary); opacity: 0; }
+.done .check { background: var(--primary); border-color: var(--primary); }
+.done .check svg { opacity: 1; }
+.check.pop { animation: pop .34s cubic-bezier(.3, 1.6, .5, 1); }
+.check.pop svg path { stroke-dasharray: 22; animation: draw .26s ease-out .06s both; }
+@keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+.note { margin: 0; padding: 8px 20px 0; font-size: 13px; color: var(--sub); }
+button.big { display: block; width: calc(100% - 32px); height: 50px; margin: 18px 16px 0; border-radius: 12px; background: var(--primary); color: var(--on-primary); font-size: 16px; font-weight: 600; }
+button.big.mid { margin-top: 14px; }
+.sublink { display: block; margin: 4px auto 0; min-height: 44px; padding: 0 16px; color: var(--primary-text); }
+button.big, .chip, .cell, .gl { transition: transform var(--t) var(--ease); }
+button.big:active, .chip:active, button.cell:active, button.gl:active { transform: scale(.95); transition-duration: var(--t-press); }
+
+#sAccount .group-label { margin-bottom: 6px; }
+
+/* ---------- 계획 짜기 ---------- */
+.steps { display: flex; gap: 6px; padding: 4px 20px 0; }
+.steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--fill); }
+.steps i.on { background: var(--primary); }
+.q { margin: 0; padding: 18px 20px 4px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+.q + .note { padding: 0 20px 12px; }
+.kind { display: flex; align-items: center; gap: 8px; padding: 14px 20px 8px; font-weight: 600; }
+.goal { display: flex; align-items: center; min-height: 50px; padding-left: 16px; }
+.goal + .goal, .goal + .more { border-top: 0.5px solid var(--line); }
+.goal input, .txt { flex: 1; min-width: 0; width: 100%; min-height: 48px; border: 0; background: none; outline: none; font: inherit; font-size: 16px; color: var(--fg); padding: 0; }
+.txt { padding: 0 16px; }
+input::placeholder { color: var(--sub); }
+.x { flex: none; width: 48px; height: 48px; display: grid; place-items: center; color: var(--sub); }
+.x svg { width: 15px; height: 15px; }
+.more { width: 100%; min-height: 48px; padding: 0 16px; text-align: left; color: var(--primary-text); }
+.last { padding: 12px 16px; }
+.last + .last, .carry { border-top: 0.5px solid var(--line); }
+.last small { font-size: 13px; color: var(--sub); }
+.last p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.last.t { padding-bottom: 4px; }
+.carry { display: flex; align-items: center; gap: 10px; min-height: 48px; padding-left: 16px; }
+.carry span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.carry button { flex: none; min-height: 48px; padding: 0 16px; color: var(--primary-text); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.chips.in-sheet { padding: 22px 0 0; }
+.chip { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--card); display: flex; align-items: center; gap: 8px; border: 2px solid transparent; }
+.chip.on { border-color: var(--c); font-weight: 600; }
+.chip.add { color: var(--primary-text); }
+.grid { display: grid; grid-template-columns: 34px repeat(7, minmax(0, 1fr)); gap: 3px; padding: 8px 6px; }
+.grid > * { font-size: 12px; text-align: center; }
+.gh { color: var(--sub); font-weight: 500; padding: 2px 0 4px; }
+.gh.sun { color: var(--c-red); }
+.gl { color: var(--sub); display: grid; place-items: center; line-height: 1.25; }
+button.gl { color: var(--primary-text); background: var(--bg); border-radius: 8px; font-weight: 600; }
+.gm { grid-column: 1 / -1; color: var(--sub); padding: 1px; }
+.cell { position: relative; height: 44px; border-radius: 8px; background: var(--bg); line-height: 1.2; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere; padding: 0 1px; }
+.cell.f { background: color-mix(in srgb, var(--c) 18%, var(--card)); }
+div.cell { display: grid; place-items: center; }
+.cell svg { position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px; stroke-width: 3; }
+.left { margin: 0; padding: 12px 20px 0; text-align: center; font-size: 14px; font-weight: 600; }
+.opt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 16px 0; }
+.opt button { min-height: 50px; border-radius: 12px; background: var(--card); border: 2px solid transparent; }
+.opt button.on { border-color: var(--primary); font-weight: 600; }
+.f-title { display: block; width: 100%; border: 0; background: none; outline: none; font: inherit; font-size: 16px; color: var(--fg); padding: 13px 14px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cell.f { background: color-mix(in srgb, var(--c) 32%, var(--card)); } }
+:root[data-theme="dark"] .cell.f { background: color-mix(in srgb, var(--c) 32%, var(--card)); }
+.app.enter > :not(.top) { animation: enter var(--t) var(--ease) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .app.enter > *, .check.pop, .check.pop svg path { animation: none !important; } .big, .chip, .cell, .gl { transition: none; } }
+
+/* ---------- 아래에서 올라오는 창 (AIN Cost와 같음) ---------- */
+body.locked { overflow: hidden; }
+.overlay {
+  position: fixed; inset: 0; z-index: 30;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0; transition: opacity var(--t) var(--ease);
+}
+.overlay.show { opacity: 1; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: var(--kb, 0px);
+  max-width: 480px; margin: 0 auto;
+  max-height: calc(100% - var(--kb, 0px) - 40px - env(safe-area-inset-top, 0px));
+  display: flex; flex-direction: column;
+  background: var(--bg); border-radius: 14px 14px 0 0;
+  transform: translateY(100%); transition: transform var(--t) var(--ease);
+}
+.sheet.tall { height: calc(100% - var(--kb, 0px) - 40px - env(safe-area-inset-top, 0px)); }
+.overlay.show .sheet { transform: none; }
+.sheet-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 6px 8px; }
+.sheet-top h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.sheet-btn { height: 44px; padding: 0 8px; font-size: 16px; color: var(--primary-text); justify-self: start; }
+.sheet-btn.strong { font-weight: 700; justify-self: end; }
+.sheet-btn:disabled { color: var(--sub); }
+.sheet-scroll {
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 4px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.sheet-scroll > *, #cEditOnly > * { flex-shrink: 0; }
+#cEditOnly { display: flex; flex-direction: column; gap: 14px; }
+
+.group { background: var(--card); border-radius: 12px; overflow: hidden; }
+.group-label { font-size: 13px; color: var(--sub); padding: 0 4px; margin-bottom: -8px; }
+.hint { margin: -6px 4px 0; font-size: 13px; color: var(--sub); }
+.f-error { margin: -6px 4px 0; font-size: 13px; color: var(--c-red); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 14px; font-size: 15px; width: 100%; }
+.row-value { min-width: 0; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row + .row { border-top: 0.5px solid var(--line); }
+.row.danger { justify-content: center; color: var(--c-red); font-size: 16px; }
+.row.link { justify-content: center; color: var(--primary-text); font-size: 16px; }
+
+/* 선택 버튼 묶음 */
+.seg { display: flex; background: var(--fill); border-radius: 9px; padding: 2px; }
+.seg button { height: 32px; padding: 0 10px; border-radius: 7px; font-size: 14px; }
+.seg button.on { background: var(--seg-active); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.seg.wide button { flex: 1; }
+.seg.grow { flex: 1; }
+.seg .sw { display: inline-block; width: 10px; height: 10px; border-radius: 5px; margin-right: 6px; vertical-align: 0; }
+
+/* ---------- 로그인 화면 ---------- */
+.login {
+  position: fixed; inset: 0; z-index: 35;
+  background: var(--bg);
+  display: grid; place-items: center;
+  padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
+}
+.login-box { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.wordmark.big { font-size: 32px; }
+.login-sub { margin: 0 0 20px; font-size: 15px; color: var(--sub); }
+.login-error { margin: 4px 0 0; text-align: center; }
+/* 잠금 화면: 로그인 화면과 같은 틀, 그 위에 덮음 */
+.lock-screen { z-index: 50; }
+.lock-ic { width: 52px; height: 52px; border-radius: 26px; background: var(--fill); color: var(--sub); display: grid; place-items: center; margin-bottom: 4px; }
+.lock-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lock-screen .text-btn { height: 40px; }
+.seg button:disabled { opacity: .4; }
+.add-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; height: 50px; border-radius: 12px; background: var(--primary); color: var(--on-primary);
+  font-size: 16px; font-weight: 600;
+}
+
+/* ---------- 선택 창 ---------- */
+.overlay#actionOverlay { z-index: 40; }
+.action-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  max-width: 480px; margin: 0 auto;
+  padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 8px;
+  transform: translateY(100%); transition: transform var(--t) var(--ease);
+}
+.overlay.show .action-sheet { transform: none; }
+.action-group, .action-cancel { background: var(--card); border-radius: 14px; overflow: hidden; }
+.action-msg { margin: 0; padding: 14px 16px; text-align: center; font-size: 13px; color: var(--sub); }
+.action-msg:empty { display: none; }
+.action-btn, .action-cancel { display: block; width: 100%; height: 56px; font-size: 17px; color: var(--primary-text); }
+.action-btn { border-top: 0.5px solid var(--line); }
+.action-msg:empty + div .action-btn:first-child { border-top: 0; }
+.action-btn.danger { color: var(--c-red); }
+.action-cancel { font-weight: 600; }
+
+
+/* Done 화면 움직임: 화면이 살짝 떠오르며 바뀜, 찾은 결과는 천천히 나타남 (날짜 넘기기는 today.js에서 옆으로 밀어냄)
+   새로 적은 줄은 테마 색으로 은은하게 물들었다가 돌아오고, 이미 있는 일을 또 적으면 그 줄이 반짝임 */
+.app.enter > :not(.top) { animation: rise var(--t) var(--ease) both; }
+.fade-in { animation: fade var(--t) var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+.di.new { animation: added calc(var(--t) * 3) var(--ease) both; }
+.di.again { animation: again calc(var(--t) * 3) var(--ease) both; }
+@keyframes added { from { transform: translateY(-6px); background: color-mix(in srgb, var(--primary) 14%, var(--card)); } 40% { transform: none; background: color-mix(in srgb, var(--primary) 14%, var(--card)); } }
+@keyframes again { 30% { background: color-mix(in srgb, var(--primary) 18%, var(--card)); } }
+.subs.opening { animation: fade var(--t) var(--ease) both; }
+.period-pane.from-left { animation: from-left var(--t) var(--ease) both; }
+.period-pane.from-right { animation: from-right var(--t) var(--ease) both; }
+@keyframes from-left { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(18px); } }
+.mcard, .date-title { transition: transform var(--t) var(--ease); }
+.mcard:active, .date-title:active { transform: scale(.95); transition-duration: var(--t-press); }
+.li, .res, .c-open, .di, .cat, button.row, button.cd .n { transition: background-color var(--t) var(--ease); }
+.li:active, .res:active, .c-open:active, .di:active, .cat:active, button.row:active { background: var(--fill); transition-duration: var(--t-press); }
+.sg, .pick { transition: transform var(--t) var(--ease); }
+.sg:active, .pick:active { transform: scale(.95); transition-duration: var(--t-press); }
+@media (prefers-reduced-motion: reduce) {
+    .oneline, .ol-input, .mcard, .date-title, .li, .res, .c-open, .di, .cat, .chev svg, .sg, .pick, button.row, .cd .n, .overlay, .sheet, .action-sheet { transition: none; }
+  .c-row { transition: none !important; }
+}
+
+/* ---------- 시작 화면 (스플래시) — AIN 앱 공통 순서 ----------
+   1. 파란 원이 작게 시작해서 부드럽게 펼쳐짐 (튕기지 않음) 0 ~ 0.6초
+   2. 원 안 그림 (앱마다 다름: Todo 체크, Cost ₩, Days 점 9개, Line 글 세 줄, Done 돌탑이 아래부터 톡톡) 0.5 ~ 1.0초
+   3. 이름 1.0초. 1.6초에 사라지기 시작. 크기·간격은 원 46, 이름 24, 간격 18
+   (2026-11-24: 아래 색 점 4개를 없앰. 아이콘에서도 없앰) */
+.splash {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  background: var(--splash-bg);
+  transition: opacity .35s ease;
+}
+.splash.hide { opacity: 0; pointer-events: none; }
+/* 첫 화면을 그릴 때까지는 멈춰 있다가, main.js가 .go를 붙이면 움직임 (로딩 중에 움직이면 아이폰에서 끊겨 보임) */
+.splash:not(.go) .splash-bg, .splash:not(.go) .splash-draw, .splash:not(.go) .splash-stamp,
+.splash:not(.go) .splash-word { animation-play-state: paused; }
+.splash-mark { display: flex; flex-direction: column; align-items: center; }
+.splash-disc { width: 46px; height: 46px; margin-bottom: 18px; }
+.splash-disc svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.splash-bg { fill: var(--primary); stroke: none; transform-box: fill-box; transform-origin: center; animation: splash-spread .6s cubic-bezier(.22, .8, .3, 1) both; }
+/* 그리기 전에는 숨김: 둥근 선 끝이 점처럼 먼저 보이는 것을 막음 */
+.splash-draw { fill: none; stroke: #FFFFFF; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: splash-draw var(--d, .4s) ease-in-out var(--at, .55s) both; }
+.splash-stamp { fill: #FFFFFF; stroke: none; transform-box: fill-box; transform-origin: center; animation: splash-dot .3s cubic-bezier(.3, 1.5, .5, 1) both; }
+.splash-word { font-size: 24px; line-height: 1; margin: 0; animation: splash-up .5s ease-out 1s both; }
+@keyframes splash-spread { from { transform: scale(.55); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes splash-draw { from { stroke-dashoffset: 100; opacity: 0; } 2% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes splash-dot { from { transform: scale(0); } to { transform: none; } }
+@keyframes splash-up { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-bg, .splash-stamp, .splash-word { animation: none; }
+  .splash-draw { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- 움직임 (AIN 앱 공통 방식) ----------
+   앱 안의 움직임은 모두 --t 한 가지 속도. 누르는 순간만 --t-press로 바로, 손을 떼면 --t로 천천히 돌아옴
+   따로 두는 것: 체크할 때 통 튀기, 시작 화면, 손가락으로 밀어 넘기기 */
+.icon-btn, .text-btn, .nav-btn, .today-btn, .add-btn, .sheet-btn { transition: transform var(--t) var(--ease); }
+.icon-btn:active:not(:disabled), .text-btn:active:not(:disabled), .nav-btn:active:not(:disabled), .today-btn:active:not(:disabled), .add-btn:active:not(:disabled), .sheet-btn:active:not(:disabled) { transform: scale(.95); transition-duration: var(--t-press); }
+/* 선택 버튼 묶음: 고른 칸 표시(.seg-thumb)가 옆으로 미끄러짐 — app.js의 placeSegThumb */
+.seg.has-thumb { position: relative; }
+.seg.has-thumb > button { position: relative; z-index: 1; }
+.seg.has-thumb > button.on { background: none; box-shadow: none; }
+.seg-thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 0; border-radius: 7px;
+  background: var(--seg-active); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: transform var(--t) var(--ease), width var(--t) var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-btn, .text-btn, .nav-btn, .today-btn, .add-btn, .sheet-btn, .seg-thumb { transition: none; }
+}
