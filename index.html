@@ -24,7 +24,7 @@
   <script>
     // 새 버전 스스로 받기 (AIN 앱 공통): 켤 때 서버의 version.txt 숫자가 아래 APP_VERSION보다 크면
     // 새 화면 파일을 받아 한 번 새로고침. 올릴 때마다 두 숫자를 같이 올린다
-    const APP_VERSION = 3;
+    const APP_VERSION = 4;
     (function () {
       const t0 = Date.now();
       const key = 'ainWeek.updated'; // 같은 버전으로 두 번 새로고침하지 않게
@@ -40,7 +40,7 @@
         .catch(() => {}); // 인터넷이 안 되면 그냥 염
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <!-- 시작 화면 (앱을 새로 열 때만, 약 1.6초): 원이 펼쳐지고 → 점 여덟 개(8주)가 차례로 찍힘 → 이름 (AIN 앱 공통 순서) -->
@@ -65,7 +65,7 @@
         <button class="sheet-btn strong" id="taskSave" type="button">완료</button>
       </div>
       <div class="sheet-scroll">
-        <div class="group"><input class="f-title" id="taskName" type="text" maxlength="10" placeholder="이름 (예: 책 읽기)" autocomplete="off" enterkeyhint="done" aria-label="할 일 이름"></div>
+        <div class="group"><input class="f-title" id="taskName" type="text" maxlength="30" placeholder="이름 (예: 책 읽기)" autocomplete="off" enterkeyhint="done" aria-label="할 일 이름"></div>
         <div class="group"><div class="row"><div class="seg wide grow" id="taskKind">
           <button type="button" data-v="공부"><i class="sw" style="background:var(--c-blue)"></i>공부</button>
           <button type="button" data-v="운동"><i class="sw" style="background:var(--c-green)"></i>운동</button>
@@ -141,7 +141,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="app.js?v=2"></script>
   <script src="sheet.js?v=1"></script>
-  <script src="views.js?v=2"></script>
+  <script src="views.js?v=3"></script>
   <script src="settings.js?v=1"></script>
   <script src="sync.js?v=3"></script>
   <script src="main.js?v=1"></script>

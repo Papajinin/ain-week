@@ -17,10 +17,10 @@ function tableHtml(w, edit, mark) {
     return head + DAYS.map((day, d) => {
       const key = `${d}-${s}`, x = grid[key];
       const cls = `class="cell${x ? ' f' : ''}"${x ? ` style="--c:${colorOf(x.k)}"` : ''}`;
-      const name = x ? escapeHtml(x.n) : '';
+      const name = x ? escapeHtml(x.n) : '', text = x ? `<span class="ct">${name}</span>` : '';
       return edit
-        ? `<button type="button" ${cls} data-cell="${key}" aria-label="${day}요일 ${f} ${name || '빈 칸'}">${name}</button>`
-        : `<div ${cls}>${name}${mark && done[key] ? ICONS.check : ''}</div>`;
+        ? `<button type="button" ${cls} data-cell="${key}" aria-label="${day}요일 ${f} ${name || '빈 칸'}">${text}</button>`
+        : `<div ${cls}>${text}${mark && done[key] ? ICONS.check : ''}</div>`;
     }).join('');
   }).join('');
   return `<div class="card grid"><span></span>${DAYS.map((d, i) => `<span class="gh${i === 6 ? ' sun' : ''}">${d}</span>`).join('')}${rows}</div>`;

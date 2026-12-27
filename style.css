@@ -210,7 +210,7 @@ input::placeholder { color: var(--sub); }
 .carry button { flex: none; min-height: 48px; padding: 0 16px; color: var(--primary-text); font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
 .chips.in-sheet { padding: 22px 0 0; }
-.chip { min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--card); display: flex; align-items: center; gap: 8px; border: 2px solid transparent; }
+.chip { min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; padding: 6px 14px; border-radius: 14px; background: var(--card); display: flex; align-items: center; gap: 8px; border: 2px solid transparent; }
 .chip.on { border-color: var(--c); font-weight: 600; }
 .chip.add { color: var(--primary-text); }
 .grid { display: grid; grid-template-columns: 34px repeat(7, minmax(0, 1fr)); gap: 3px; padding: 8px 6px; }
@@ -223,6 +223,8 @@ button.gl { color: var(--primary-text); background: var(--bg); border-radius: 8p
 .cell { position: relative; height: 44px; border-radius: 8px; background: var(--bg); line-height: 1.2; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere; padding: 0 1px; }
 .cell.f { background: color-mix(in srgb, var(--c) 18%, var(--card)); }
 div.cell { display: grid; place-items: center; }
+/* 긴 이름은 세 줄까지 보이고 …으로 줄임 (다 보려면 오늘 화면) */
+.ct { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 100%; }
 .cell svg { position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px; stroke-width: 3; }
 .left { margin: 0; padding: 12px 20px 0; text-align: center; font-size: 14px; font-weight: 600; }
 .opt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px 16px 0; }
