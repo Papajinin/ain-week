@@ -89,7 +89,9 @@ function initCloud() {
     if (user) startSync(user);
     else {
       stopSync();
-      showLogin();
+      // 허용되지 않은 계정이라 내보낸 경우에는 안내 글을 지우지 않음
+      if (cloud.denied) cloud.denied = false;
+      else showLogin();
     }
   });
   // 전에 로그인한 적이 없으면 확인을 기다리지 않고 바로 로그인 화면
@@ -263,6 +265,7 @@ function denyAccount() {
   stopSync();
   try { localStorage.removeItem(UID_KEY); } catch (e) {}
   resetLocalState();
+  cloud.denied = true;
   cloud.auth.signOut();
   showLogin('이 계정은 사용할 수 없어요. 가족 계정으로 로그인해 주세요.');
 }

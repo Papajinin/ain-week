@@ -9,10 +9,9 @@ const subTop = title => `<header class="top sub">${btnIcon('data-home', 'back', 
 // 한 주 표. edit: 눌러서 담기, mark: 한 칸에 ✓
 function tableHtml(w, edit, mark) {
   const { grid = {}, done = {} } = weekOf(w) || {};
-  let s = -1;
   const rows = FLOW.map(f => {
     if (f[0] === '*') return `<span class="gm">${f.slice(1)}</span>`;
-    s++;
+    const s = SLOTS.indexOf(f);
     const lab = f.replace(' ', '<br>');
     const head = edit ? `<button type="button" class="gl" data-row="${s}" aria-label="${f} 일주일 모두 담기">${lab}</button>` : `<span class="gl">${lab}</span>`;
     return head + DAYS.map((day, d) => {
@@ -54,10 +53,10 @@ function circlesHtml(c) {
 
 function dayHtml(w) {
   const { grid, done } = weekOf(w), d = ui.day, date = dateOf(w, d);
-  let n = 0, c = 0, s = -1;
+  let n = 0, c = 0;
   const rows = FLOW.map(f => {
     if (f[0] === '*') return `<div class="meal">${f.slice(1)}</div>`;
-    s++;
+    const s = SLOTS.indexOf(f);
     const key = `${d}-${s}`, x = grid[key];
     if (x && !isRest(x)) { n++; if (done[key]) c++; }
     const name = x ? dotHtml(x.k) + escapeHtml(x.n) : '비어 있음';
